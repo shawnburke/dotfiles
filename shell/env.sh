@@ -1,34 +1,8 @@
 export PATH=$HOME/.local/bin:$PATH
 
-# Lazy-load NVM (only load when node/npm/nvm commands are used)
+# Lazy-load NVM via shim scripts (works with tools that bypass shell functions)
 export NVM_DIR="$HOME/.nvm"
-
-# Create lazy-loading wrapper functions
-_nvm_lazy_load() {
-  unset -f nvm node npm npx
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-}
-
-nvm() {
-  _nvm_lazy_load
-  nvm "$@"
-}
-
-node() {
-  _nvm_lazy_load
-  node "$@"
-}
-
-npm() {
-  _nvm_lazy_load
-  npm "$@"
-}
-
-npx() {
-  _nvm_lazy_load
-  npx "$@"
-}
+export PATH="$HOME/dotfiles/nvm-shims:$PATH"
 
 alias ll="ls -alFh"
 
