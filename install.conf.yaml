@@ -27,7 +27,7 @@
     ~/.config/nvim/init.vim:
         force: true
         path: initvim
-    ~/.tmux.conf: tmux.conf
+    ~/.tmux.conf: tmux/tmux.conf
     ~/.vimrc: vimrc
     ~/.gitconfig: gitconfig
     ~/.shell:
